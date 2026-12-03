@@ -1,4 +1,4 @@
-GPU NVIDIA L4, torch 2.15.0+cu132, triton 3.9.0, CUDA 13.2, commit d8b31175. N 8192, V 131,072, median of 20, 2 runs. Gates: CE diff <= 1e-4, grad rel <= 3e-2.
+GPU one cloud GPU (24 GB), torch 2.15.0+cu132, triton 3.9.0, CUDA 13.2, commit d8b31175. N 8192, V 131,072, median of 20, 2 runs. Gates: CE diff <= 1e-4, grad rel <= 3e-2.
 
 | impl | dtype | cap | d | run | fwd ms | bwd ms | fwd+bwd ms | x dense | peak GiB | extra GiB | max CE diff | per-head CE diff | grad rel | dh rel | grad cov | det | mtp_table_share | fold builds |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

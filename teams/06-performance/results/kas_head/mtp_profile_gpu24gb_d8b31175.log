@@ -1,4 +1,4 @@
-{"gpu": "NVIDIA L4", "torch": "2.15.0+cu132", "cuda": "13.2", "triton": "3.9.0", "python": "3.12.16", "git_sha": "d8b311754c8ab0f60bda666403065836f6f5762d", "git_dirty": false, "time": "2026-12-03 10:17:12 +0000"}
+{"gpu": "one cloud GPU (24 GB)", "torch": "2.15.0+cu132", "cuda": "13.2", "triton": "3.9.0", "python": "3.12.16", "git_sha": "d8b311754c8ab0f60bda666403065836f6f5762d", "git_dirty": false, "time": "2026-12-03 10:17:12 +0000"}
 d=768 reference (softcap 15.0) loss 11.980647
 d=768 reference (softcap 15.0, main + 3 MTP heads) loss 47.916992
 d=768 reference (softcap None) loss 11.981500

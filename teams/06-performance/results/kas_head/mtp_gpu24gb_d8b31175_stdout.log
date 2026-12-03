@@ -1,5 +1,5 @@
-{"gpu": "NVIDIA L4", "torch": "2.15.0+cu132", "cuda": "13.2", "triton": "3.9.0", "python": "3.12.16", "git_sha": "d8b311754c8ab0f60bda666403065836f6f5762d", "git_dirty": false, "time": "2026-12-02 17:44:22 +0000"}
-/tmp/era-v5-lab/teams/06-performance/jobs/bench_kas_head.py:281: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+{"gpu": "one cloud GPU (24 GB)", "torch": "2.15.0+cu132", "cuda": "13.2", "triton": "3.9.0", "python": "3.12.16", "git_sha": "d8b311754c8ab0f60bda666403065836f6f5762d", "git_dirty": false, "time": "2026-12-02 17:44:22 +0000"}
+teams/06-performance/jobs/bench_kas_head.py:281: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
 Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
   self.vals.append(float(loss))
 {"arm": "dense_cached", "d": 768, "run": 1, "softcap": null, "ce_diff": 4.1e-05, "dh_rel": 0.017587, "det": true, "loss": 11.981541, "grad_cov": true, "grad_cov_missing": [], "fwd_ms": 454.950409, "bwd_ms": 3.54816, "ms": 458.512375, "peak_GiB": 2.402954, "extra_GiB": 1.511987}
@@ -37,7 +37,7 @@ Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pyto
 {"arm": "kas_v10_mtp3_shared", "d": 4096, "run": 2, "softcap": 15.0, "fwd_ms": 111.747074, "bwd_ms": 377.956345, "ms": 489.501175, "peak_GiB": 2.267824, "extra_GiB": 1.660196}
 {"arm": "kas_v10_mtp3_perhead", "d": 4096, "run": 2, "softcap": 15.0, "fwd_ms": 110.154751, "bwd_ms": 402.85849, "ms": 513.039886, "peak_GiB": 2.128756, "extra_GiB": 1.521127}
 
-GPU NVIDIA L4, torch 2.15.0+cu132, triton 3.9.0, CUDA 13.2, commit d8b31175. N 8192, V 131,072, median of 20, 2 runs. Gates: CE diff <= 1e-4, grad rel <= 3e-2.
+GPU one cloud GPU (24 GB), torch 2.15.0+cu132, triton 3.9.0, CUDA 13.2, commit d8b31175. N 8192, V 131,072, median of 20, 2 runs. Gates: CE diff <= 1e-4, grad rel <= 3e-2.
 
 | impl | dtype | cap | d | run | fwd ms | bwd ms | fwd+bwd ms | x dense | peak GiB | extra GiB | max CE diff | per-head CE diff | grad rel | dh rel | grad cov | det | mtp_table_share | fold builds |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

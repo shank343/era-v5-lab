@@ -8,11 +8,12 @@ Board row `W5-SHASHANK-S1`: the `--mtp` rows of `jobs/bench_kas_head.py` on a GP
 ```
 cd teams/06-performance
 PYTHONPATH=. python jobs/bench_kas_head.py --widths 768,4096 --runs 2 --arms dense_cached,fold_cached,kas_v10 --mtp \
-    --out <file>.json
+    --out mtp_gpu24gb_d8b31175.json
 ```
 
-The outputs were renamed afterwards to the neutral `mtp_gpu24gb_d8b31175.*` names in this folder; their contents are as
-the run wrote them (sha256 in the table at the end).
+The outputs were renamed afterwards to the `mtp_gpu24gb_d8b31175.*` names in this folder. In the JSON and log files
+the device string is replaced by "one cloud GPU (24 GB)" and the container paths (`args.out`, the paths in two warnings)
+by repo-relative paths; no number changed (sha256 of the files as committed in the table at the end).
 
 **Settings:** N 8,192 tokens per head, V 131,072, forward + backward, median of 20 iterations after 5 warmup, 2 runs
 (they agree within 1.9%), softcap 15 on the kas rows. Tables below are run 1.
@@ -36,6 +37,8 @@ the run wrote them (sha256 in the table at the end).
 
 - **Per-head gate** (TSAI, 1 Dec: each head within 1e-4 of its own fp32 loss): every head of every arm passes. Largest
   per-head diff 5.4e-5 for the kas arms and 8.4e-5 for the dense and fold arms (MTP head 1, d 4096).
+- dh rel (dL/dh against the fp32 head, gate 3e-2): at most 9.9e-3 for the kas arms and 1.76e-2 for the dense and fold
+  arms (d 768), the largest gradient error in the run.
 - The sum of the 4 losses is information only: CE diff 1.5e-5 (kas) and 7.6e-6 (dense, fold) at d 4096.
 - Building the table once for the 4 heads (`_shared`) against once per head (`_perhead`), d 4096: 489.1 vs 511.9 ms
   for the fused kernel, 4660.2 vs 5234.3 ms for the fold.
@@ -51,11 +54,12 @@ the run wrote them (sha256 in the table at the end).
 The bench divides by the median of the dense floor over both runs (with 2 runs, the slower one), so the floor's own
 run-1 row prints 0.995 / 0.997 here and `dense_mtp3` prints 0.999 at d 768.
 
-Gates (TSAI, bf16): loss 1e-4, gradients 3e-2. Every row passes; the largest grad rel in the run is 6.4e-3.
+Gates (TSAI, bf16): loss 1e-4, gradients 3e-2. Every row passes; the largest grad rel in the run is 6.4e-3 and the
+largest dh rel 1.76e-2 (`dense_cached`, d 768).
 
 ## Beside the 80 GB GPU rows
 
-The 80 GB GPU rows are from `results/kas_head/v10.md` (commit `779e9c5f`). Only same-GPU ratios are compared;
+The 80 GB GPU rows are from `results/kas_head/v10.md`, merged with #1167 (`d5aaaf07`). Only same-GPU ratios are compared;
 no ms is compared across GPUs.
 
 | arm | x dense, d 768 (24 GB / 80 GB) | x dense, d 4096 (24 GB / 80 GB) |
@@ -94,18 +98,17 @@ The table groups the device kernels in each arm's top 15 by component, as a shar
 
 | file | sha256 |
 |---|---|
-All in `results/kas_head/`. The JSON and logs are as the runs wrote them; they keep the device string the bench
-recorded.
+All in `results/kas_head/`, with the device string and container paths replaced as noted under the command.
 
 | file | what | sha256 |
 |---|---|---|
-| `mtp_gpu24gb_d8b31175.json` | timing run: every row | `bb44a77cbb1e31650cb96ac1393b817e8e0cce5c6f1b078aef680548a8df0f7d` |
-| `mtp_gpu24gb_d8b31175.log` | timing run: bench log | `a07019266261c62668caa306c3f3cb2c550b050c7bede38def3b0e0f6e797a80` |
-| `mtp_gpu24gb_d8b31175_table.md` | timing run: the bench's own table | `9775a6af4b73010fadb64e9d811ec2908df9dda21a88273d36acd33b4f06e8a6` |
-| `mtp_gpu24gb_d8b31175_stdout.log` | timing run: full stdout | `09d9e8ba0c98042bb8e10bbc03ac60b5fa55fc9de375379dcd45f68b9bc04523` |
-| `mtp_gpu24gb_d8b31175_tests.log` | timing run: `test_bench_kas_mtp.py` | `63c351bc8d4fa56e865db4d3ebc2e8e0590011d32926db878c0b1f58e9d7321a` |
-| `mtp_profile_gpu24gb_d8b31175.json` | profile run: every row | `8b0a48974fc88fbe59042c0fca07b595b6612c3f75d3ba4c7d7d9c8eb7a72cda` |
-| `mtp_profile_gpu24gb_d8b31175.log` | profile run: bench log with the profiler tables | `6d726d01bd735c24ba5fdc4384906d96b9017d42f21712e8632201f86b12fd84` |
-| `mtp_profile_gpu24gb_d8b31175_table.md` | profile run: the bench's own table | `a8cc014da51d7bfd350f35136b6a9f1e3decb99b127ef15a995f6a9607ed0840` |
-| `mtp_profile_gpu24gb_d8b31175_stdout.log` | profile run: full stdout | `660e5ab5741e91dd98d34d3b9e9a406358b029d2d23214eeb1ec539d89c83354` |
-| `mtp_profile_gpu24gb_d8b31175_tests.log` | profile run: `test_bench_kas_mtp.py` | `16c14ff546dfadf8c353780c0a9c70f255b8553a2e8dbecb775b34410f8ba918` |
+| `mtp_gpu24gb_d8b31175.json` | timing run: every row | `4f5f35c42a79b5af3d49a6d8229f5c2f29e9bf1f8f439d3597f7652f6efb486b` |
+| `mtp_gpu24gb_d8b31175.log` | timing run: bench log | `0c9a0b6770acaac40aab9ee27750a456d6b77b246593ea0a8cd3df0d4bbd0c1f` |
+| `mtp_gpu24gb_d8b31175_table.md` | timing run: the bench's own table | `676becf5d2b14529f1319c71b8ff3cce21be0ce3a2c4675d4ad37df6ec3b60dd` |
+| `mtp_gpu24gb_d8b31175_stdout.log` | timing run: full stdout | `5374b220cc227648d33bbd8294731df926e9de9d5b37be58c0dec2294b8da6e8` |
+| `mtp_gpu24gb_d8b31175_tests.log` | timing run: `test_bench_kas_mtp.py` | `4eee27efea5942790af5315ef0c4902dbdd16d6f4a4f871636dbd6ace2dd5303` |
+| `mtp_profile_gpu24gb_d8b31175.json` | profile run: every row | `a64afdd78fb8fbbce78cda91caa4d02400a69e6f829ee82852b87d46a316740d` |
+| `mtp_profile_gpu24gb_d8b31175.log` | profile run: bench log with the profiler tables | `d86212053a148933ff00710edb718077439f62776b3a9db8bf9490a76e39777f` |
+| `mtp_profile_gpu24gb_d8b31175_table.md` | profile run: the bench's own table | `27738240acfbe7b6553210ec4b8f1c16523f4413c35a54a53ccc06420e678e2b` |
+| `mtp_profile_gpu24gb_d8b31175_stdout.log` | profile run: full stdout | `67854884a352d1cf75bcb260db70974429bb35229c855685d8b8983f78c99785` |
+| `mtp_profile_gpu24gb_d8b31175_tests.log` | profile run: `test_bench_kas_mtp.py` | `711be9b25c5eea63d0fe06e69edd8459da7d54575a659d59c602600faaec38a5` |

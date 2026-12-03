@@ -1,6 +1,6 @@
 {
  "env": {
-  "gpu": "NVIDIA L4",
+  "gpu": "one cloud GPU (24 GB)",
   "torch": "2.15.0+cu132",
   "cuda": "13.2",
   "triton": "3.9.0",
@@ -23,7 +23,7 @@
   "softcap": 15.0,
   "no_exact": false,
   "profile": false,
-  "out": "/tmp/kas_mtp_nvidia_l4/mtp_nvidia_l4_d8b31175.json"
+  "out": "teams/06-performance/results/kas_head/mtp_gpu24gb_d8b31175.json"
  },
  "rows": [
   {
